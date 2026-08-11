@@ -3,9 +3,9 @@ import { syncAdapter } from "../../adapter/activation/activation.js";
 import { createCodexVoiceControls } from "../../voice/controls.js";
 import { ROUTABLE_SETTINGS_TABS, parseSettingsTab } from "./tabs.js";
 import { openCodexSettingsScreen } from "./screen.js";
-const VOICE_ACTIONS = ["voice realtime", "voice mute", "voice dictation", "voice stop", "voice server"];
+const VOICE_ACTIONS = ["voice realtime", "voice mute", "voice dictation", "voice stop", "voice server", "voice setup"];
 const CODEX_COMMAND_COMPLETIONS = [...ROUTABLE_SETTINGS_TABS.map(({ id }) => id), ...VOICE_ACTIONS];
-const CODEX_USAGE = "Usage: /codex [tools|openai|display|voice [realtime|mute|dictation|stop|server]|usage|about]";
+const CODEX_USAGE = "Usage: /codex [tools|openai|display|voice [realtime|mute|dictation|stop|server|setup]|usage|about]";
 export function registerCodexCommand(pi, state, voice, lanVoice, onConfigApplied) {
     function saveAndApply(ctx, nextConfig) {
         const writeResult = writeCodexConversionConfig(nextConfig);
@@ -51,6 +51,11 @@ export function registerCodexCommand(pi, state, voice, lanVoice, onConfigApplied
         handler: async (args, ctx) => {
             state.config = readCodexConversionConfig();
             const arg = args.trim().toLowerCase();
+            if (arg === "voice setup") {
+                await ctx.waitForIdle();
+                await voiceControls.setup(ctx);
+                return;
+            }
             if (arg === "voice realtime" || arg === "voice dictation") {
                 if (ctx.mode !== "tui") {
                     ctx.ui.notify("Codex voice requires interactive TUI mode", "error");

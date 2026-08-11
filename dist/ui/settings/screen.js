@@ -161,6 +161,8 @@ function formatVoiceStatus(theme, lanVoice) {
 }
 function formatVoiceDetails(theme, config) {
     return [
+        theme.fg("dim", `  Audio input: ${config.voice.inputDevice ?? "system default"}`),
+        theme.fg("dim", `  Audio output: ${config.voice.outputDevice ?? "system default"}`),
         theme.fg("dim", `  Realtime voice: ${formatVoiceShortcut(config.voice.realtimeShortcut)}`),
         theme.fg("dim", `  Mute microphone: ${formatVoiceShortcut(config.voice.muteShortcut)}`),
         theme.fg("dim", `  Dictation: ${formatVoiceShortcut(config.voice.dictationShortcut)}`),
